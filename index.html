@@ -126,6 +126,17 @@ input[type=date].fi{text-align:right;min-height:30px}
 .pv{display:grid;place-items:center;padding:16px 0 4px}
 textarea.fi{height:150px;resize:none;font-size:16px;text-align:left;padding:12px 16px;font-family:ui-monospace,monospace;width:100%;display:block;-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* MOCKO-inspired editorial refresh */
+:root{--ac:#b8f35a;--tx:#171916;--tx2:#777d73;--gl:#fff;--bg:#f1f1eb;--in:rgba(30,38,25,.08);--sep:rgba(30,38,25,.12);--nb:rgba(241,241,235,.94);--hl:#e8ebdf;--sg:#f8f9f3;--red:#e45c4d;--sh:0 12px 34px rgba(28,34,22,.055)}
+[data-t=dark]{--ac:#c2f66a;--tx:#f1f2e9;--tx2:#9b9f91;--gl:#20231e;--bg:#11130f;--in:rgba(230,240,215,.09);--sep:rgba(230,240,215,.12);--nb:rgba(17,19,15,.94);--hl:#292e25;--sg:#292e25;--red:#ff7565;--sh:0 14px 36px rgba(0,0,0,.24)}
+body{letter-spacing:-.02em} .nb,.tb{border-color:var(--sep)} .ns{height:54px;padding:0 10px}.nt b{font-size:16px;letter-spacing:-.04em;font-weight:750}.nt small{font-size:11px;letter-spacing:0}.nbtn{color:var(--tx)}
+#app{padding-top:calc(env(safe-area-inset-top) + 54px + 18px)}
+.grp{border-radius:20px;box-shadow:var(--sh)}.pad{padding:18px}.gh{font-size:10px;font-weight:750;letter-spacing:.13em;padding-left:22px;padding-right:22px;margin-top:25px}.big{font-size:40px;letter-spacing:-1.8px;font-weight:780}.cap,.sm,.gf{letter-spacing:0}.row{min-height:70px;padding:10px 18px}.r1 b{font-size:15px;font-weight:700}.r1 .a{font-size:14px}.r2 small{font-size:13px}.cell{min-height:50px;font-size:15px}.fi{font-size:15px}.tab{height:56px;font-size:9px;font-weight:650}.tab.on{color:var(--tx)}.tab.on svg{background:var(--ac);color:#171916;border-radius:10px;padding:3px;box-sizing:content-box}.seg{border-radius:12px;padding:3px}.seg button{border-radius:9px;padding:9px 5px}.seg button.on{background:var(--gl)}.chips button{font-size:14px;border-radius:12px}.chips button.on{background:var(--ac);color:#171916}
+.fx-card{margin:0 16px 14px;padding:18px;border-radius:22px;background:#1c2119;color:#f5f5ec;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(24,30,19,.15)}
+.fx-card:after{content:"€";position:absolute;right:13px;top:-34px;font-size:150px;line-height:1;font-weight:800;color:rgba(194,246,106,.07);pointer-events:none}
+.fx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.fx-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#aab19f;font-weight:700}.fx-state{font-size:10px;color:#c2f66a}.fx-field{display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:1}.fx-field input{width:100%;min-width:0;background:#30362a;border:1px solid #444c3b;border-radius:13px;padding:13px 14px;color:#fff;font-size:24px;font-weight:750;outline:none;font-variant-numeric:tabular-nums}.fx-field input:focus{border-color:#c2f66a}.fx-unit{font-size:12px;color:#b9c0ad;font-weight:700}.fx-result{margin-top:15px;display:flex;justify-content:space-between;align-items:end;gap:10px;position:relative;z-index:1}.fx-result strong{font-size:32px;letter-spacing:-1.2px;color:#c2f66a;font-weight:800;font-variant-numeric:tabular-nums}.fx-result small{display:block;color:#aab19f;font-size:10px;margin-bottom:4px}.fx-note{font-size:10px;color:#aab19f;margin-top:9px;position:relative;z-index:1}.fx-refresh{border:1px solid #59634d;border-radius:10px;padding:7px 10px;color:#d9e8c5;font-size:11px;font-weight:650}
+[data-t=dark] .fx-card{background:#242a20}.empty{padding-top:54px}
 </style></head><body>
 <header class="nb blur" id="nb"></header>
 <div id="app"></div>
@@ -287,8 +298,18 @@ else c='<b>Настройки</b>';
 $('#nb').innerHTML=`<div class="ns"><div class="nl">${l}</div><div class="nt">${c}</div><div class="nr">${r}</div></div>`}
 function mv(d){M+=d;if(M<0){M=11;Y--}if(M>11){M=0;Y++}render(d>0?'r':'l')}
 // ---- views
+
+// RUB → EUR converter. Exchange data is cached separately; expense storage (vx) is untouched.
+const FX_KEY='vx.fx.rub-eur.v1';
+let FX={rate:0,updated:0,status:'Загружаем курс…'},FX_INPUT='';
+try{const cached=JSON.parse(localStorage.getItem(FX_KEY)||'null');if(cached&&cached.rate>0)FX={...FX,rate:cached.rate,updated:cached.updated||0,status:'Последний сохранённый курс'}}catch(e){}
+const eur=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
+function fxWidget(){const valid=Number(FX_INPUT.replace(',','.'));const out=FX.rate>0&&valid>0?eur(valid*FX.rate):'Введите сумму';const date=FX.updated?new Date(FX.updated).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';return `<section class="fx-card"><div class="fx-top"><span class="fx-kicker">Конвертер валют · RUB / EUR</span><span class="fx-state" id="fxstate">${FX.rate>0?'● '+(FX.updated?'Курс сохранён':'Курс доступен'):'○ Нет курса'}</span></div><div class="fx-field"><input aria-label="Сумма в рублях" id="fxrub" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(FX_INPUT)}" oninput="FX_INPUT=this.value;fxUpdate()"><span class="fx-unit">RUB ₽</span></div><div class="fx-result"><div><small>ПРИМЕРНО В ЕВРО</small><strong id="fxeur">${out}</strong></div><button class="fx-refresh" onclick="refreshFx()">Обновить курс ↻</button></div><div class="fx-note" id="fxnote">${FX.rate>0?'1 ₽ = '+FX.rate.toFixed(6)+' €'+(date?' · '+date:''):'Нужен интернет для первого получения курса'}</div></section>`}
+function fxUpdate(){const el=$('#fxeur');if(!el)return;const n=Number(String(FX_INPUT).replace(',','.'));el.textContent=FX.rate>0&&n>0?eur(n*FX.rate):'Введите сумму'}
+async function refreshFx(){const state=$('#fxstate'),note=$('#fxnote');if(state)state.textContent='Обновляем…';try{const res=await fetch('https://open.er-api.com/v6/latest/RUB',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();const rate=Number(data&&data.rates&&data.rates.EUR);if(data.result!=='success'||!(rate>0))throw Error('Курс недоступен');FX={rate,updated:Date.now(),status:'Актуальный курс'};try{localStorage.setItem(FX_KEY,JSON.stringify({rate,updated:FX.updated}))}catch(e){}if(state)state.textContent='● Курс обновлён';if(note)note.textContent='1 ₽ = '+rate.toFixed(6)+' € · '+new Date(FX.updated).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});fxUpdate()}catch(e){if(state)state.textContent=FX.rate>0?'● Офлайн · сохранён':'○ Нет соединения';if(note)note.textContent=FX.rate>0?'Используется последний сохранённый курс':'Не удалось получить курс. Попробуйте позже.'}}
+
 function vHome(){const L=S.tx.filter(inM).sort((a,b)=>b.date.localeCompare(a.date)||(b.t||0)-(a.t||0)),tot=sum(L),b=+S.set.bud;
-let h=`<div class="grp pad"><div class="cap">Потрачено за месяц</div><div class="big" id="tot" data-v="${tot}">0</div>`+(b>0?`<div class="bar"><b style="width:${Math.min(100,tot/b*100)}%;background:${tot>b?'var(--red)':'var(--ac)'}"></b></div><div class="sm">${tot>b?'Перебор на '+money(tot-b):'Осталось '+money(b-tot)+' из '+money(b)}</div>`:`<div class="sm">${L.length?L.length+' '+(L.length%10==1&&L.length!=11?'трата':'трат'):'Трат пока нет'}</div>`)+`</div>`;
+let h=fxWidget()+`<div class="grp pad"><div class="cap">Потрачено за месяц</div><div class="big" id="tot" data-v="${tot}">0</div>`+(b>0?`<div class="bar"><b style="width:${Math.min(100,tot/b*100)}%;background:${tot>b?'var(--red)':'var(--ac)'}"></b></div><div class="sm">${tot>b?'Перебор на '+money(tot-b):'Осталось '+money(b-tot)+' из '+money(b)}</div>`:`<div class="sm">${L.length?L.length+' '+(L.length%10==1&&L.length!=11?'трата':'трат'):'Трат пока нет'}</div>`)+`</div>`;
 if(!L.length)return h+`<div class="empty">${ic({icon:'plus',color:S.set.ac},84)}<b>Нет трат</b><div>Нажмите «+» вверху, чтобы добавить первую трату</div></div>`;
 const g={};L.forEach(t=>(g[t.date]=g[t.date]||[]).push(t));
 for(const d in g)h+=`<div class="gh"><span>${dl(d)}</span><span>${money(sum(g[d]))}</span></div><div class="grp">`+g[d].map(t=>{const c=cat(t.cat);return`<button class="row" onclick="expSheet('${t.id}')">${placeIc(t,48)}<div class="f"><div class="r1"><b>${esc(c.name)}</b><span class="a">−${money(t.amt)}</span></div><div class="r2"><small>${t.note?esc(t.note):''}</small><span class="tm">${tm(t)}</span></div></div></button>`}).join('')+`</div>`;return h}
@@ -352,4 +373,5 @@ if(ios&&!stand&&!localStorage.getItem('vxih'))setTimeout(()=>{const e=$('#ih');i
 if(new URLSearchParams(location.search).get('a')==='new')setTimeout(()=>expSheet(),300);
 }
 pwa();
+refreshFx();
 </script></body></html>
