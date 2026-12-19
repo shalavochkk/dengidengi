@@ -1,6 +1,6 @@
 /* Service worker: offline shell + fast repeat launches.
    Bump CACHE when icons/manifest change. */
-const CACHE = 'traty-v3';
+const CACHE = 'traty-v4';
 const LOGO_CACHE = 'traty-logos-v1';
 const LOGO_HOSTS = [
   'www.google.com',
