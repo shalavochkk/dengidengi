@@ -4,7 +4,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Траты"><meta name="theme-color" content="#f7f7f7">
+<meta name="apple-mobile-web-app-title" content="Траты"><meta name="theme-color" content="#f1f1eb">
 <meta name="description" content="Простой офлайн-учёт личных расходов: категории, бюджет и статистика. Все данные хранятся только на устройстве.">
 <title>Траты</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -137,6 +137,40 @@ body{letter-spacing:-.02em} .nb,.tb{border-color:var(--sep)} .ns{height:54px;pad
 .fx-card:after{content:"€";position:absolute;right:13px;top:-34px;font-size:150px;line-height:1;font-weight:800;color:rgba(194,246,106,.07);pointer-events:none}
 .fx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.fx-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#aab19f;font-weight:700}.fx-state{font-size:10px;color:#c2f66a}.fx-field{display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:1}.fx-field input{width:100%;min-width:0;background:#30362a;border:1px solid #444c3b;border-radius:13px;padding:13px 14px;color:#fff;font-size:24px;font-weight:750;outline:none;font-variant-numeric:tabular-nums}.fx-field input:focus{border-color:#c2f66a}.fx-unit{font-size:12px;color:#b9c0ad;font-weight:700}.fx-result{margin-top:15px;display:flex;justify-content:space-between;align-items:end;gap:10px;position:relative;z-index:1}.fx-result strong{font-size:32px;letter-spacing:-1.2px;color:#c2f66a;font-weight:800;font-variant-numeric:tabular-nums}.fx-result small{display:block;color:#aab19f;font-size:10px;margin-bottom:4px}.fx-note{font-size:10px;color:#aab19f;margin-top:9px;position:relative;z-index:1}.fx-refresh{border:1px solid #59634d;border-radius:10px;padding:7px 10px;color:#d9e8c5;font-size:11px;font-weight:650}
 [data-t=dark] .fx-card{background:#242a20}.empty{padding-top:54px}
+
+/* Final interface polish */
+:root{--ac:#c4f15b}
+[data-t=dark]{--ac:#c4f15b}
+.month-card{margin:0 16px 16px;padding:22px 20px 20px;background:#20251c;color:#f5f4e9;border-radius:24px;box-shadow:0 16px 38px rgba(27,34,22,.14)}
+.month-card .cap{color:#aeb6a1;font-size:10px;font-weight:800;letter-spacing:.15em}
+.month-card .big{font-size:clamp(34px,10vw,46px);line-height:1.08;letter-spacing:-2px;margin:12px 0 11px;color:#f7f6ec}
+.month-card .sm{color:#c3c9b9;font-size:12px}
+.month-card .bar{height:5px;background:rgba(255,255,255,.13);margin:14px 0 10px}
+.month-card .bar b{background:#c4f15b!important}
+.fx-card{margin:0 16px 18px;padding:17px 18px 15px;border-radius:22px;background:#e2e9d6;color:#20251c;box-shadow:none;border:1px solid rgba(47,61,34,.06)}
+.fx-card:after{content:"€";color:rgba(76,99,49,.07);font-size:138px;right:5px;top:-29px}
+.fx-kicker{color:#737d68;font-size:9px;letter-spacing:.14em}
+.fx-state{color:#63734e;font-size:10px;white-space:nowrap}
+.fx-field{margin-top:13px}
+.fx-field input{background:rgba(255,255,255,.78);border:1px solid rgba(65,81,48,.12);border-radius:13px;color:#20251c;font-size:23px;padding:12px 14px}
+.fx-field input:focus{border-color:#91b84d}
+.fx-unit{color:#66715b}
+.fx-result{margin-top:13px;align-items:center}
+.fx-result strong{color:#26351e;font-size:29px;letter-spacing:-1.1px}
+.fx-result small{color:#737d68;font-weight:750;letter-spacing:.1em}
+.fx-note{color:#77816c;font-size:10px}
+.fx-refresh{background:#20251c;color:#e5efce;border:0;border-radius:10px;padding:9px 11px;font-size:11px}
+[data-t=dark] .fx-card{background:#293126;color:#f1f2e9;border-color:rgba(255,255,255,.05)}
+[data-t=dark] .fx-field input{background:#1e241b;border-color:#3e4935;color:#f5f5ec}
+[data-t=dark] .fx-unit,[data-t=dark] .fx-note,[data-t=dark] .fx-result small{color:#aab69b}
+[data-t=dark] .fx-result strong{color:#c4f15b}
+[data-t=dark] .fx-refresh{background:#c4f15b;color:#1b2117}
+.tb{background:rgba(31,36,27,.97)!important;border-top:0!important;padding-top:5px}
+.tab{color:#aeb5a5}.tab.on{color:#f4f4e9}.tab.on svg{background:#c4f15b;color:#20251c}
+.gh{color:#777f70;margin-top:24px}
+.grp:not(.month-card){background:var(--gl)}
+[data-t=dark] .month-card{background:#242b20}
+@media(min-width:700px){#app{max-width:560px;left:50%;right:auto;width:100%;transform:translateX(-50%)}.nb,.tb{max-width:560px;left:50%;transform:translateX(-50%)}}
 </style></head><body>
 <header class="nb blur" id="nb"></header>
 <div id="app"></div>
@@ -277,7 +311,7 @@ const placeIc=(t,s=48)=>iconFor(brandOf(t.note),cat(t.cat),s);
 const sum=a=>a.reduce((x,t)=>x+t.amt,0);
 const dl=s=>{const d=new Date(s+'T00:00'),t=new Date();t.setHours(0,0,0,0);const f=Math.round((t-d)/864e5);return f==0?'Сегодня':f==1?'Вчера':d.toLocaleDateString('ru',{weekday:'short',day:'numeric',month:'long'})};
 const tm=t=>t.t?new Date(t.t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):'';
-function theme(){const d=S.set.th=='auto'?matchMedia('(prefers-color-scheme:dark)').matches:S.set.th=='dark';document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--ac',S.set.ac);$('meta[name=theme-color]').content=d?'#1c1c1d':'#f7f7f7'}
+function theme(){const d=S.set.th=='auto'?matchMedia('(prefers-color-scheme:dark)').matches:S.set.th=='dark';document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--ac',S.set.ac);$('meta[name=theme-color]').content=d?'#11130f':'#f1f1eb'}
 function cnt(el,v){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,4);el.textContent=money(p<1?Math.round(v*e):v);if(p<1)requestAnimationFrame(f)})(t0)}
 // ---- ui helpers: toast, action sheet, keyboard inset
 let TT,TA;
@@ -304,12 +338,12 @@ const FX_KEY='vx.fx.rub-eur.v1';
 let FX={rate:0,updated:0,status:'Загружаем курс…'},FX_INPUT='';
 try{const cached=JSON.parse(localStorage.getItem(FX_KEY)||'null');if(cached&&cached.rate>0)FX={...FX,rate:cached.rate,updated:cached.updated||0,status:'Последний сохранённый курс'}}catch(e){}
 const eur=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
-function fxWidget(){const valid=Number(FX_INPUT.replace(',','.'));const out=FX.rate>0&&valid>0?eur(valid*FX.rate):'Введите сумму';const date=FX.updated?new Date(FX.updated).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';return `<section class="fx-card"><div class="fx-top"><span class="fx-kicker">Конвертер валют · RUB / EUR</span><span class="fx-state" id="fxstate">${FX.rate>0?'● '+(FX.updated?'Курс сохранён':'Курс доступен'):'○ Нет курса'}</span></div><div class="fx-field"><input aria-label="Сумма в рублях" id="fxrub" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(FX_INPUT)}" oninput="FX_INPUT=this.value;fxUpdate()"><span class="fx-unit">RUB ₽</span></div><div class="fx-result"><div><small>ПРИМЕРНО В ЕВРО</small><strong id="fxeur">${out}</strong></div><button class="fx-refresh" onclick="refreshFx()">Обновить курс ↻</button></div><div class="fx-note" id="fxnote">${FX.rate>0?'1 ₽ = '+FX.rate.toFixed(6)+' €'+(date?' · '+date:''):'Нужен интернет для первого получения курса'}</div></section>`}
+function fxWidget(){const valid=Number(FX_INPUT.replace(',','.'));const out=FX.rate>0&&valid>0?eur(valid*FX.rate):'Введите сумму';const date=FX.updated?new Date(FX.updated).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';return `<section class="fx-card"><div class="fx-top"><span class="fx-kicker">КОНВЕРТЕР · RUB → EUR</span><span class="fx-state" id="fxstate">${FX.rate>0?'● '+(FX.updated?'Курс сохранён':'Курс доступен'):'○ Нет курса'}</span></div><div class="fx-field"><input aria-label="Сумма в рублях" id="fxrub" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(FX_INPUT)}" oninput="FX_INPUT=this.value;fxUpdate()"><span class="fx-unit">₽ RUB</span></div><div class="fx-result"><div><small>ПОЛУЧИТСЯ ПРИМЕРНО</small><strong id="fxeur">${out}</strong></div><button class="fx-refresh" onclick="refreshFx()">↻ Курс</button></div><div class="fx-note" id="fxnote">${FX.rate>0?'1 ₽ = '+FX.rate.toFixed(6)+' €'+(date?' · '+date:''):'Нужен интернет для первого получения курса'}</div></section>`}}
 function fxUpdate(){const el=$('#fxeur');if(!el)return;const n=Number(String(FX_INPUT).replace(',','.'));el.textContent=FX.rate>0&&n>0?eur(n*FX.rate):'Введите сумму'}
 async function refreshFx(){const state=$('#fxstate'),note=$('#fxnote');if(state)state.textContent='Обновляем…';try{const res=await fetch('https://open.er-api.com/v6/latest/RUB',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();const rate=Number(data&&data.rates&&data.rates.EUR);if(data.result!=='success'||!(rate>0))throw Error('Курс недоступен');FX={rate,updated:Date.now(),status:'Актуальный курс'};try{localStorage.setItem(FX_KEY,JSON.stringify({rate,updated:FX.updated}))}catch(e){}if(state)state.textContent='● Курс обновлён';if(note)note.textContent='1 ₽ = '+rate.toFixed(6)+' € · '+new Date(FX.updated).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});fxUpdate()}catch(e){if(state)state.textContent=FX.rate>0?'● Офлайн · сохранён':'○ Нет соединения';if(note)note.textContent=FX.rate>0?'Используется последний сохранённый курс':'Не удалось получить курс. Попробуйте позже.'}}
 
 function vHome(){const L=S.tx.filter(inM).sort((a,b)=>b.date.localeCompare(a.date)||(b.t||0)-(a.t||0)),tot=sum(L),b=+S.set.bud;
-let h=fxWidget()+`<div class="grp pad"><div class="cap">Потрачено за месяц</div><div class="big" id="tot" data-v="${tot}">0</div>`+(b>0?`<div class="bar"><b style="width:${Math.min(100,tot/b*100)}%;background:${tot>b?'var(--red)':'var(--ac)'}"></b></div><div class="sm">${tot>b?'Перебор на '+money(tot-b):'Осталось '+money(b-tot)+' из '+money(b)}</div>`:`<div class="sm">${L.length?L.length+' '+(L.length%10==1&&L.length!=11?'трата':'трат'):'Трат пока нет'}</div>`)+`</div>`;
+let h=`<div class="grp pad month-card"><div class="cap">ПОТРАЧЕНО ЗА МЕСЯЦ</div><div class="big" id="tot" data-v="${tot}">0</div>`+(b>0?`<div class="bar"><b style="width:${Math.min(100,tot/b*100)}%;background:${tot>b?'var(--red)':'var(--ac)'}"></b></div><div class="sm">${tot>b?'Перебор на '+money(tot-b):'Осталось '+money(b-tot)+' из '+money(b)}</div>`:`<div class="sm">${L.length?L.length+' '+(L.length%10==1&&L.length!=11?'трата':'трат'):'Трат пока нет'}</div>`)+`</div>`+fxWidget();
 if(!L.length)return h+`<div class="empty">${ic({icon:'plus',color:S.set.ac},84)}<b>Нет трат</b><div>Нажмите «+» вверху, чтобы добавить первую трату</div></div>`;
 const g={};L.forEach(t=>(g[t.date]=g[t.date]||[]).push(t));
 for(const d in g)h+=`<div class="gh"><span>${dl(d)}</span><span>${money(sum(g[d]))}</span></div><div class="grp">`+g[d].map(t=>{const c=cat(t.cat);return`<button class="row" onclick="expSheet('${t.id}')">${placeIc(t,48)}<div class="f"><div class="r1"><b>${esc(c.name)}</b><span class="a">−${money(t.amt)}</span></div><div class="r2"><small>${t.note?esc(t.note):''}</small><span class="tm">${tm(t)}</span></div></div></button>`}).join('')+`</div>`;return h}
