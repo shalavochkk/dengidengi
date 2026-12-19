@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#1c2119"/>
-<path d="M142 112h184l54 54v224H142z" fill="#f3f1e7" transform="rotate(-8 260 250)"/>
-<path d="M186 92h184l54 54v224H186z" fill="#d9decf" transform="rotate(7 300 230)"/>
-<path d="M221 155h124M221 205h124M221 255h75" stroke="#1c2119" stroke-width="17" stroke-linecap="round"/>
-<path d="M177 318h76" stroke="#1c2119" stroke-width="17" stroke-linecap="round"/>
-<path d="M280 328c20 22 52 22 72 0l18-18m-18 18 18 18" fill="none" stroke="#a9e94e" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M339 272c-20-22-52-22-72 0l-18 18m18-18-18-18" fill="none" stroke="#a9e94e" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#30382a"/><stop offset="1" stop-color="#171c15"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#dfe4d3"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<circle cx="360" cy="145" r="115" fill="#c4f15b" opacity=".06"/>
+<path d="M142 112h179l50 50v226H142z" fill="#000" opacity=".22" filter="url(#shadow)" transform="translate(0 13)"/>
+<path d="M142 104h179l50 50v226H142z" fill="url(#paper)"/>
+<path d="M321 104v50h50" fill="#cbd2bd"/>
+<path d="M185 199h142M185 239h110M185 279h90" fill="none" stroke="#293125" stroke-width="17" stroke-linecap="round"/>
+<path d="M185 337h43" fill="none" stroke="#293125" stroke-width="17" stroke-linecap="round"/>
+<path d="M259 337c23 29 68 31 94 5l19-20m-19 20 1 27" fill="none" stroke="#9bd83e" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M358 278c-23-29-68-31-94-5l-19 20m19-20-1-27" fill="none" stroke="#9bd83e" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="370" cy="370" r="14" fill="#c4f15b"/>
 </svg>
